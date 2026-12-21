@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101314">
+    <title>Lab Citra | Pengolahan Citra Digital</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="algoritma.js" defer></script>
+    <script src="kompresi.js" defer></script>
+    <script src="foto-contoh.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <a class="skip" href="#utama">Ke area kerja</a>
+    <div class="app">
+        <aside class="sidebar">
+            <a class="brand" href="./index.html">
+                <span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                <span>Lab Citra<small>Pengolahan Citra Digital</small></span>
+            </a>
+            <nav id="navigasi" aria-label="Kategori pengolahan">
+                <button type="button" data-kategori="warna" aria-current="page"><span aria-hidden="true">◈</span> Konversi Warna</button>
+                <button type="button" data-kategori="piksel"><span aria-hidden="true">⊞</span> Operasi Piksel</button>
+                <button type="button" data-kategori="histogram"><span aria-hidden="true">▥</span> Histogram Citra</button>
+                <button type="button" data-kategori="geometri"><span aria-hidden="true">↗</span> Transformasi Geometri</button>
+                <button type="button" data-kategori="morfologi"><span aria-hidden="true">✚</span> Morfologi Citra</button>
+                <button type="button" data-kategori="kompresi"><span aria-hidden="true">⇥</span> Kompresi Lossless</button>
+            </nav>
+            <div class="sidebar-foot"><span>Proyek UAS</span><strong>Nabil Muhammad Shandy 2517051032</strong></div>
+        </aside>
+
+        <main id="utama">
+            <header class="workspace-header">
+                <div>
+                    <p class="breadcrumb">Ruang kerja <span aria-hidden="true">/</span> <span id="breadcrumb">Konversi Warna</span></p>
+                    <h1 id="judul">Konversi Warna</h1>
+                    <p id="deskripsi" class="intro">Ubah representasi warna dan amati setiap kanal pada citra.</p>
+                </div>
+                <button type="button" id="unggah-a" class="button secondary"><span aria-hidden="true">↑</span>Input Gambar</button>
+                <input id="file-a" type="file" accept="image/*" hidden>
+                <input id="file-b" type="file" accept="image/*" hidden>
+            </header>
+
+            <div class="workspace-grid">
+                <section class="card preview-card" aria-labelledby="judul-preview">
+                    <div class="card-heading">
+                        <h2 id="judul-preview">Pratinjau citra</h2>
+                        <button type="button" id="unduh" class="button subtle" disabled><span aria-hidden="true">↓</span> Unduh PNG</button>
+                    </div>
+                    <div class="preview-grid">
+                        <figure class="preview">
+                            <figcaption><span><i class="dot source-dot"></i>Citra asli</span><small id="dimensi-a">—</small></figcaption>
+                            <div class="canvas-wrap"><canvas id="asli" aria-label="Citra asli. Klik piksel untuk membaca nilainya."></canvas></div>
+                            <div class="preview-foot"><span id="nama-a">Memuat contoh…</span></div>
+                        </figure>
+                        <figure class="preview">
+                            <figcaption><span><i class="dot result-dot"></i>Hasil</span><small id="dimensi-hasil">—</small></figcaption>
+                            <div class="canvas-wrap"><canvas id="hasil" aria-label="Hasil pengolahan. Klik piksel untuk membaca nilainya."></canvas></div>
+                            <div class="preview-foot"><span id="nama-hasil">—</span></div>
+                        </figure>
+                    </div>
+                    <output id="inspektor" class="inspector" aria-live="polite">Klik gambar untuk melihat nilai piksel.</output>
+                </section>
+
+                <section class="card settings" aria-labelledby="judul-parameter">
+                    <div class="card-heading">
+                        <h2 id="judul-parameter">Pengaturan</h2>
+                        <span class="settings-icon" aria-hidden="true">≡</span>
+                    </div>
+                    <form id="form-operasi">
+                        <label class="field" for="operasi">Metode
+                            <select id="operasi"></select>
+                        </label>
+                        <div id="parameter"></div>
+                        <div id="citra-b" class="input-b" hidden>
+                            <p id="label-b">Citra B</p>
+                            <div class="input-actions">
+                                <button type="button" id="unggah-b" class="button secondary">Buka gambar B</button>
+                                <button type="button" id="contoh-b" class="button subtle">Pakai contoh</button>
+                            </div>
+                            <div id="pratinjau-b" class="reference-preview" hidden>
+                                <canvas id="referensi" aria-label="Pratinjau citra B"></canvas>
+                                <span id="nama-b"></span>
+                            </div>
+                            <small id="catatan-b"></small>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" id="reset" class="button secondary" disabled>Kembalikan citra asli</button>
+                        </div>
+                    </form>
+                    <p id="status" class="status" role="status"></p>
+                    <label class="field sample-field" for="contoh">Citra contoh
+                        <select id="contoh">
+                            <option value="">Pilih contoh…</option>
+                            <option value="foto">Danau dan pegunungan</option>
+                            <option value="biner">Objek biner dengan derau</option>
+                            <option value="cahaya">Pencahayaan tidak merata</option>
+                            <option value="sempit">Citra kontras rendah</option>
+                        </select>
+                    </label>
+                </section>
+
+                <section class="card comparison" id="panel-perbandingan" hidden aria-labelledby="judul-perbandingan">
+                    <div class="card-heading"><h2 id="judul-perbandingan">Perbandingan hasil</h2></div>
+                    <div id="perbandingan"></div>
+                </section>
+
+                <section class="card chart-card" aria-labelledby="judul-histogram">
+                    <div class="card-heading">
+                        <h2 id="judul-histogram">Histogram intensitas</h2>
+                        <span id="unit-histogram" class="micro">Frekuensi piksel</span>
+                    </div>
+                    <div id="legenda" class="legend"></div>
+                    <canvas id="grafik" width="960" height="240" role="img" aria-label="Grafik histogram citra"></canvas>
+                    <p id="ringkasan-histogram" class="micro chart-note"></p>
+                </section>
+
+                <section class="card theory" aria-labelledby="judul-teori">
+                    <div class="card-heading"><h2 id="judul-teori">Cara kerja</h2></div>
+                    <h3 id="nama-metode"></h3>
+                    <pre id="rumus"></pre>
+                    <p id="teori"></p>
+                    <p id="sumber-metode" class="micro"></p>
+                    <pre id="matriks" hidden aria-label="Matriks transformasi"></pre>
+                </section>
+
+            </div>
+            <footer class="credit">Citra contoh danau oleh <a href="https://commons.wikimedia.org/wiki/File:Moraine_Lake_17092005.jpg">Gorgo / Wikimedia Commons</a>.</footer>
+        </main>
+    </div>
+</body>
+</html>
