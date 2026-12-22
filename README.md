@@ -1,5 +1,5 @@
-# Lab Citra
-
+# UAS Pengolahan Citra Digital
+ 
 Aplikasi web untuk UAS **Pengolahan Citra Digital**. Lab Citra memakai JavaScript dan HTML5 Canvas untuk mengolah gambar, membandingkan hasil dengan citra asli, dan membaca perubahan pada histogram.
 
 **NPM 2517051032** · Fitur pilihan **Morfologi Citra**, sesuai digit terakhir **2**.
@@ -72,12 +72,5 @@ Selama pemrosesan morfologi, objek disimpan sebagai `1` dan latar sebagai `0`. N
 | [js/algoritma.js](js/algoritma.js) | Logika pengolahan citra. Mulai dari `luminance()`, `ambangBiner()`, `histogram()`, dan `bandingkanMorfologi()`. |
 | [js/kompresi.js](js/kompresi.js) | Encoding, decoding, dan verifikasi byte untuk RLE dan Huffman. |
 | [js/foto-contoh.js](js/foto-contoh.js) | Data foto bawaan agar dapat dimuat langsung dari folder lokal. |
-
-## 📚 Dasar teori dan bahan presentasi
-
-Panel **Cara kerja** menampilkan rumus dan penjelasan sesuai metode yang dipilih. Acuan praktikum meliputi **Pertemuan 2–4** untuk Canvas dan konversi warna, **Pertemuan 5** untuk operasi intensitas, **Pertemuan 7** untuk geometri, **Pertemuan 11** untuk morfologi, **Pertemuan 12** untuk segmentasi, dan **Praktikum 13** untuk *contrast stretching* serta konsep CDF.
-
-- 📑 [PPT Demo UAS dengan Catatan Kaki](Lab%20Citra%20-%20Demo%20UAS%20%28Catatan%20Kaki%29.pptx) memuat teori, sitasi, tangkapan layar, hasil uji, dan **Catatan Pembicara** untuk latihan demo.
-- 🎙️ [Naskah narasi video](Narasi%20Video.md) memuat urutan pembahasan serta contoh penjelasan teori dan hasil.
 
 Foto contoh Danau Moraine oleh Gorgo, domain publik. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Moraine_Lake_17092005.jpg)
