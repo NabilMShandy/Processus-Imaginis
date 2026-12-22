@@ -508,11 +508,6 @@ figcaption small {
     font-size: 12px;
     line-height: 1.55;
 }
-.theory .micro {
-    color: var(--muted);
-    font-size: 11px;
-    margin-top: 10px;
-}
 .theory pre {
     border-radius: 7px;
     background: #111617;

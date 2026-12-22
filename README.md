@@ -1,60 +1,83 @@
 # Lab Citra
 
-Aplikasi web Pengolahan Citra Digital untuk proyek UAS NPM **2517051032**. Digit terakhir **2** menentukan fitur pilihan **Morfologi Citra**.
+Aplikasi web untuk UAS **Pengolahan Citra Digital**. Lab Citra memakai JavaScript dan HTML5 Canvas untuk mengolah gambar, membandingkan hasil dengan citra asli, dan membaca perubahan pada histogram.
 
-## Menjalankan aplikasi
+**NPM 2517051032** · Fitur pilihan **Morfologi Citra**, sesuai digit terakhir **2**.
 
-1. Klik ganda `index.html` dan buka dengan Edge, Chrome, atau Firefox versi terbaru. JavaScript dan Canvas berjalan di browser tanpa instalasi.
-2. Gunakan foto awal, pilih **Citra contoh**, atau klik **Buka gambar**. Gambar dengan sisi terpanjang di atas 1.200 piksel diperkecil secara proporsional. Bagian transparan pada gambar masukan dikompositkan di atas hitam.
-3. Pilih kategori dan metode. Hasil diperbarui otomatis saat metode atau parameter berubah. Operasi selalu dimulai dari Citra A. Klik pratinjau untuk membaca nilai piksel. **Unduh PNG** menyimpan pratinjau hasil.
-4. Untuk penjumlahan, pengurangan, perkalian, pembagian, AND, OR, XOR, dan histogram matching, isi **Citra B** melalui unggahan atau **Pakai contoh**. Operasi seposisi memakai nearest neighbor untuk menyamakan ukuran B dengan A. Histogram matching menerima referensi dengan ukuran berbeda.
+## 🚀 Mulai cepat
 
-## Fitur dan percobaan
+1. Unduh atau salin seluruh repo. Pertahankan folder `css/` dan `js/` di samping `index.html`.
+2. Buka [index.html](index.html) di browser. Aplikasi berjalan tanpa instalasi dan tanpa server.
+3. Gunakan foto bawaan, pilih salah satu **Citra contoh**, atau klik **Buka gambar**.
+4. Pilih kategori dan metode. Hasil dan histogram diperbarui otomatis saat metode atau parameter berubah, termasuk ketika slider digeser.
+5. Klik citra untuk melihat koordinat dan nilai piksel. Klik **Unduh PNG** untuk menyimpan hasil yang sedang ditampilkan.
 
-| Bagian | Fitur | Percobaan |
+Setiap operasi dimulai dari **Citra A**. Aritmetika dua citra, AND, OR, XOR, dan Histogram Matching membutuhkan **Citra B**. Klik **Buka gambar B** atau **Pakai contoh**. Untuk operasi seposisi, ukuran B disamakan dengan A menggunakan *nearest neighbor*. Untuk Histogram Matching, ukuran referensi boleh berbeda.
+
+## 🧰 Fitur
+
+| Menu | Metode |
+| --- | --- |
+| 🎨 **Konversi Warna** | RGB ke Grayscale (luminance atau rata-rata), Biner, HSV, dan YCbCr. |
+| 🧮 **Operasi Piksel** | **Aritmetika** — Penjumlahan, Pengurangan, Perkalian, Pembagian.<br>**Logika** — AND, OR, NOT, XOR.<br>**Intensitas** — Brightness, Contrast, Image Negative.<br>**Ambang** — Global Thresholding, Adaptive Thresholding. |
+| 📊 **Histogram Citra** | Histogram Grayscale, RGB, dan Normalisasi. Pengolahan lewat Histogram Matching dan Histogram Stretching. |
+| 📐 **Transformasi Geometri** | Translasi, Rotasi, Scaling, dan Flipping. Matriks transformasi tampil di panel **Cara kerja**. |
+| 🧩 **Morfologi Citra** | Erosion, Dilation, Opening, dan Closing dibandingkan dengan satu SE **Square 3×3**. |
+| 📦 **Kompresi Lossless** | Bonus RLE dan Huffman. Tabel menampilkan ukuran hasil beserta header, rasio, penghematan, dan verifikasi hasil decoding. |
+
+## 🔬 Percobaan singkat
+
+| Tujuan | Langkah | Yang diamati |
 | --- | --- | --- |
-| Konversi Warna | Grayscale luminance dan rata-rata, Biner, HSV, YCbCr | Klik piksel untuk melihat RGB. Saat HSV atau YCbCr aktif, inspektor juga membaca nilai asal ketiga komponennya. Pilih kanal untuk melihat petanya sebagai intensitas. |
-| Operasi Piksel | Penjumlahan, pengurangan, perkalian, pembagian, AND, OR, NOT, XOR | Gunakan contoh masker sebagai B. Kanal hitam bernilai 0, kanal putih 255. Untuk bagian putih pada B, perkalian mempertahankan A. Pembagian mendefinisikan hasil 0 jika B = 0. |
-| Operasi Piksel | Brightness, Contrast, Image Negative, Global dan Adaptive Thresholding | Pakai **Pencahayaan tidak merata**. Untuk mengulang demo video, bandingkan global T = 128 dengan adaptive mean setelah mengatur jendela ke 15 × 15 dan C ke 7. |
-| Histogram Citra | Grayscale, RGB, normalisasi, matching, stretching | Coba **Citra kontras rendah** untuk stretching. Untuk matching, mulai dari foto dan pakai contoh Citra B. Amati perubahan pada grafik probabilitas sebelum dan sesudah. |
-| Transformasi Geometri | Translasi, rotasi, scaling, flipping | Coba rotasi +30° dan periksa matriks. Ukuran kanvas tetap. Pemetaan mundur dan nearest neighbor menentukan piksel sumber. Area tanpa padanan transparan. |
-| Morfologi Citra | Erosion, Dilation, Opening, Closing dengan Square 3×3 | Pilih **Objek biner dengan derau** dan bandingkan kelima citra. Klik judul salah satu hasil untuk menampilkannya di panel hasil dan mengunduhnya. |
-| Bonus | RLE dan Huffman lossless | Coba citra biner dan foto. Bandingkan ukuran aktual data terenkode beserta header dengan RGBA mentah, lalu baca verifikasi hasil decode. |
+| Membandingkan ambang global dan lokal | Pilih **Pencahayaan tidak merata**. Bandingkan Global **T = 128** dengan Adaptive **15×15, C = 7**. | Ambang lokal membantu mempertahankan pola pada area yang pencahayaannya berbeda. |
+| Memperluas rentang intensitas | Pilih **Citra kontras rendah** → **Histogram Stretching**. | Rentang contoh melebar dari **98–150** menjadi **0–255**. |
+| Mencocokkan distribusi | Pilih **Danau dan pegunungan** → **Histogram Matching** → **Pakai contoh** pada citra referensi. | Bandingkan grafik citra asli, hasil, dan referensi. Sumbu X menunjukkan intensitas dan sumbu Y probabilitas dalam persen. |
+| Membandingkan kompresi | Buka **Kompresi Lossless**. Coba **Objek biner dengan derau**, lalu **Danau dan pegunungan**. | Bandingkan ukuran RLE dan Huffman serta status decoding. Penghematan negatif berarti hasil lebih besar daripada RGBA mentah. |
 
-Konversi **Biner** memakai `gray ≥ T` sesuai Pertemuan 4. **Global Thresholding** memakai `gray > T` sesuai Pertemuan 12. Untuk citra biner morfologi, piksel foreground ditampilkan putih. Jika opsi **Gelap** dipilih, intensitas di bawah T menjadi foreground. Di luar batas citra dianggap latar belakang selama operasi morfologi.
+### 🧩 Contoh hasil morfologi
 
-### Hasil contoh morfologi
+Pilih **Objek biner dengan derau**, ambang **128**, dan warna objek **Terang**. Semua operasi memakai citra biner awal dan SE **Square 3×3** yang sama. Klik nama operasi untuk melihat hasilnya lebih besar di panel **Hasil**.
 
-Pakai satu gambar, ambang 128, objek terang, dan SE yang sama. Erosion memperkecil objek besar sekaligus menghilangkan titik putih. Dilation menebalkan objek dan memperbesar titik putih. Opening menghilangkan titik derau dan mengembalikan ukuran bagian objek yang bertahan. Closing mengisi lubang 2×2 dan menjembatani celah sempit pada dua persegi panjang berdekatan. Periksa bentuk serta jumlah piksel objek di bawah tiap hasil. Efek pada luas objek bisa berbeda jika objek menyentuh tepi citra.
+| Citra | Piksel objek | Selisih dari awal | Perubahan bentuk |
+| --- | ---: | ---: | --- |
+| Biner awal | 1.625 | 0 | Titik putih, lubang hitam, dan celah terlihat. |
+| Erosion | 1.331 | −294 | Objek menyusut dan titik putih kecil hilang. |
+| Dilation | 1.977 | +352 | Objek dan titik putih melebar. |
+| Opening | 1.615 | −10 | Titik putih kecil hilang, bentuk besar yang bertahan mengembang kembali. |
+| Closing | 1.683 | +58 | Lubang hitam dan celah kecil tertutup. |
 
-| Citra | Piksel objek | Perubahan dari awal |
-| --- | ---: | ---: |
-| Biner awal | 1.625 | 0 |
-| Erosion | 1.331 | −294 |
-| Dilation | 1.977 | +352 |
-| Opening | 1.615 | −10 |
-| Closing | 1.683 | +58 |
+Selama pemrosesan morfologi, objek disimpan sebagai `1` dan latar sebagai `0`. Nilai `1` ditampilkan putih. Di luar batas citra dianggap latar belakang.
 
-## Membaca kode dan modul
+## 📁 Struktur repo
 
-- `index.html` mendefinisikan formulir, Canvas, panel histogram, dan pratinjau.
-- `script.js` memasang event, membaca data menggunakan `getImageData()`, memilih metode, dan menampilkan hasil menggunakan `putImageData()`.
-- `algoritma.js` berisi fungsi pengolahan. Mulai dari `luminance()`, lalu ikuti `ambangBiner()`, `operasiPiksel()`, `histogram()`, `transformasi()`, dan `bandingkanMorfologi()`. Pada RGBA, indeks R piksel `(x, y)` adalah `4 * (y * lebar + x)`. Tiga elemen sesudahnya adalah G, B, dan alpha.
-- `kompresi.js` menyimpan encoder dan decoder untuk kedua metode bonus. RLE memecah run di atas 255 byte. Huffman menyimpan frekuensi simbol yang muncul, menemukan kode dari pohon, dan mengemas kode menjadi bit. Kedua decoder dipakai untuk memverifikasi semua byte satu per satu.
-- `style.css` mengatur tampilan dan tata letak layar kecil.
-- `foto-contoh.js` menyimpan foto sebagai data URL agar Canvas bisa mengolahnya saat halaman dibuka langsung dari folder lokal.
+```text
+.
+├── index.html
+├── css/
+│   └── style.css
+├── js/
+│   ├── algoritma.js
+│   ├── foto-contoh.js
+│   ├── kompresi.js
+│   └── script.js
+├── Lab Citra - Demo UAS (Catatan Kaki).pptx
+├── Narasi Video.md
+└── README.md
+```
 
-### Kesesuaian dengan modul
+| File | Isi |
+| --- | --- |
+| [index.html](index.html) dan [css/style.css](css/style.css) | Antarmuka, pratinjau citra, dan tampilan grafik. |
+| [js/script.js](js/script.js) | Pemilihan metode, pemuatan gambar, kontrol parameter, dan pembaruan tampilan. |
+| [js/algoritma.js](js/algoritma.js) | Logika pengolahan citra. Mulai dari `luminance()`, `ambangBiner()`, `histogram()`, dan `bandingkanMorfologi()`. |
+| [js/kompresi.js](js/kompresi.js) | Encoding, decoding, dan verifikasi byte untuk RLE dan Huffman. |
+| [js/foto-contoh.js](js/foto-contoh.js) | Data foto bawaan agar dapat dimuat langsung dari folder lokal. |
 
-- **Pertemuan 2.pdf–Pertemuan 4.pdf** menjadi acuan Canvas, urutan RGBA, grayscale, dan konversi biner. Konversi kanal YCbCr ditambahkan untuk memenuhi ketentuan UAS.
-- **Pertemuan 5.pdf** menjadi acuan brightness, contrast, dan negative. Aritmetika dua citra dan logika bitwise melengkapi operasi piksel sesuai ketentuan UAS.
-- **Pertemuan 7.pdf** menjadi acuan matriks, pemetaan mundur, dan nearest neighbor. Titik tengah indeks piksel adalah `(ukuran − 1) / 2`.
-- **Pertemuan 11.pdf** menjadi acuan SE Square 3×3. Program menyimpan latar sebagai 0 dan objek sebagai 1, lalu memetakan 1 ke nilai 255 saat menampilkan hasil.
-- **Pertemuan 12.pdf** menjadi acuan Global Thresholding, Adaptive Mean Thresholding, dan ruang warna HSV. Adaptive mean menjumlahkan piksel sekitar lewat perulangan langsung, dengan jendela awal 5×5 dan C = 5 sesuai contoh modul. Aplikasi menyediakan jendela ganjil 3×3 sampai 21×21 agar perulangan langsung tetap praktis.
-- **Praktikum 13.pdf** menjadi acuan histogram stretching dengan tabel pemetaan intensitas. Histogram Matching memakai dua CDF, yaitu dari citra asli dan referensi, sebagai perluasan materi CDF yang digunakan pada histogram equalization di modul.
+## 📚 Dasar teori dan bahan presentasi
 
-[Foto Moraine Lake oleh Gorgo, domain publik](https://commons.wikimedia.org/wiki/File:Moraine_Lake_17092005.jpg)
+Panel **Cara kerja** menampilkan rumus dan penjelasan sesuai metode yang dipilih. Acuan praktikum meliputi **Pertemuan 2–4** untuk Canvas dan konversi warna, **Pertemuan 5** untuk operasi intensitas, **Pertemuan 7** untuk geometri, **Pertemuan 11** untuk morfologi, **Pertemuan 12** untuk segmentasi, dan **Praktikum 13** untuk *contrast stretching* serta konsep CDF.
 
-## Video
+- 📑 [PPT Demo UAS dengan Catatan Kaki](Lab%20Citra%20-%20Demo%20UAS%20%28Catatan%20Kaki%29.pptx) memuat teori, sitasi, tangkapan layar, hasil uji, dan **Catatan Pembicara** untuk latihan demo.
+- 🎙️ [Naskah narasi video](Narasi%20Video.md) memuat urutan pembahasan serta contoh penjelasan teori dan hasil.
 
-[Video Penjelasan Lab Citra.mp4](Video%20Penjelasan%20Lab%20Citra.mp4) berdurasi 4 menit 48 detik dan memakai catatan teori serta tangkapan layar aplikasi. Video contoh ini tanpa audio. [Narasi Video.md](Narasi%20Video.md) memuat urutan demo, rumus, dan analisis sebagai bahan rekaman dengan suara Anda sendiri.
+Foto contoh Danau Moraine oleh Gorgo, domain publik. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Moraine_Lake_17092005.jpg)

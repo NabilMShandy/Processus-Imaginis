@@ -4,12 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#101314">
-    <title>Lab Citra | Pengolahan Citra Digital</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="algoritma.js" defer></script>
-    <script src="kompresi.js" defer></script>
-    <script src="foto-contoh.js" defer></script>
-    <script src="script.js" defer></script>
+    <title>UAS Pengolahan Citra Digital</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/algoritma.js" defer></script>
+    <script src="js/kompresi.js" defer></script>
+    <script src="js/foto-contoh.js" defer></script>
+    <script src="js/script.js" defer></script>
 </head>
 <body>
     <a class="skip" href="#utama">Ke area kerja</a>
@@ -33,7 +33,7 @@
         <main id="utama">
             <header class="workspace-header">
                 <div>
-                    <p class="breadcrumb">Ruang kerja <span aria-hidden="true">/</span> <span id="breadcrumb">Konversi Warna</span></p>
+                    <p class="breadcrumb">Menu <span aria-hidden="true">/</span> <span id="breadcrumb">Konversi Warna</span></p>
                     <h1 id="judul">Konversi Warna</h1>
                     <p id="deskripsi" class="intro">Ubah representasi warna dan amati setiap kanal pada citra.</p>
                 </div>
@@ -109,7 +109,6 @@
                 <section class="card chart-card" aria-labelledby="judul-histogram">
                     <div class="card-heading">
                         <h2 id="judul-histogram">Histogram intensitas</h2>
-                        <span id="unit-histogram" class="micro">Frekuensi piksel</span>
                     </div>
                     <div id="legenda" class="legend"></div>
                     <canvas id="grafik" width="960" height="240" role="img" aria-label="Grafik histogram citra"></canvas>
@@ -121,7 +120,6 @@
                     <h3 id="nama-metode"></h3>
                     <pre id="rumus"></pre>
                     <p id="teori"></p>
-                    <p id="sumber-metode" class="micro"></p>
                     <pre id="matriks" hidden aria-label="Matriks transformasi"></pre>
                 </section>
 

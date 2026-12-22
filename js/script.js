@@ -25,34 +25,34 @@ const kategori = {
 };
 
 const teoriMetode = {
-    grayscale: ['Y = 0.299R + 0.587G + 0.114B\nRata-rata = (R + G + B) / 3', 'Luminance memberi bobot terbesar pada kanal hijau. Mode rata-rata memberi bobot yang sama pada ketiga kanal.', 'Pertemuan 4 · Konversi Warna'],
-    biner: ['hasil = 255 jika Y ≥ T, selain itu 0', 'Naikkan T untuk mengurangi area putih. Piksel yang sama dengan ambang termasuk putih.', 'Pertemuan 4 · Binerisasi'],
-    hsv: ['V = maks(R′, G′, B′)\nS = (maks − min) / maks jika maks > 0\nH = sudut 0–360° menurut kanal maksimum', 'Pilih satu kanal untuk ditampilkan sebagai intensitas 0–255. Kanal H memetakan sudut warna, S memetakan kejenuhan, dan V memetakan nilai maksimum. Klik citra untuk membaca ketiganya.', 'Pertemuan 12.pdf (ruang warna HSV)'],
-    ycbcr: ['Y = 0.299R + 0.587G + 0.114B\nCb = 128 + (B − Y) / 1.772\nCr = 128 + (R − Y) / 1.402', 'Y menyimpan kecerahan. Cb dan Cr menunjukkan perbedaan warna biru dan merah terhadap Y. Warna netral memiliki Cb dan Cr sekitar 128.', 'Pengembangan konversi warna · BT.601 rentang penuh'],
-    tambah: ['g = clamp(A + B)', 'Jumlahkan setiap kanal seposisi. Nilai di atas 255 dipotong, sehingga bagian yang sangat terang dapat kehilangan detail.', 'Pengembangan operasi titik · Pertemuan 5'],
-    kurang: ['g = clamp(A − B)', 'Kurangi kanal A dengan kanal B di posisi yang sama. Perbedaan negatif menjadi 0.', 'Pengembangan operasi titik · Pertemuan 5'],
-    kali: ['g = round(A × B / 255)', 'Normalisasi B ke 0–1 membuat perkalian bekerja sebagai masker intensitas. B = 255 mempertahankan A.', 'Pengembangan operasi titik · Pertemuan 5'],
-    bagi: ['g = clamp(round(255 × A / B))\ng = 0 jika B = 0', 'Pembagian memakai B sebagai faktor dalam skala 0–1. Hasil di atas 255 dipotong. Pembagi nol menghasilkan piksel kanal 0.', 'Pengembangan operasi titik · Pertemuan 5'],
-    and: ['g = A & B', 'Setiap bit bernilai 1 hanya jika kedua bit masukan bernilai 1. Pada citra biner, ini setara irisan objek.', 'Pengembangan operasi titik · Pertemuan 5'],
-    or: ['g = A | B', 'Setiap bit bernilai 1 jika minimal satu bit masukan bernilai 1. Pada citra biner, ini setara gabungan objek.', 'Pengembangan operasi titik · Pertemuan 5'],
-    not: ['g = (~A) & 255', 'Balik setiap bit kanal 8-bit. Untuk data 0–255, hasilnya sama dengan Image Negative.', 'Pengembangan operasi titik · Pertemuan 5'],
-    xor: ['g = A ^ B', 'Setiap bit bernilai 1 saat kedua bit berbeda. Pada citra biner, area yang sama menghasilkan hitam.', 'Pengembangan operasi titik · Pertemuan 5'],
-    brightness: ['g = clamp(A + offset)', 'Offset positif menggeser intensitas ke arah terang. Nilai di luar rentang 0–255 dipotong.', 'Pertemuan 5 · Operasi Pixel'],
-    contrast: ['g = clamp((A − 128) × C + 128)', 'Faktor lebih besar dari 1 menjauhkan nilai dari 128. Faktor antara 0 dan 1 mendekatkan nilai ke 128.', 'Pertemuan 5.pdf dan Praktikum 13.pdf'],
-    negative: ['g = 255 − A', 'Intensitas rendah menjadi tinggi dan intensitas tinggi menjadi rendah pada masing-masing kanal RGB.', 'Pertemuan 5 · Operasi Pixel'],
-    global: ['hasil = 255 jika Y > T, selain itu 0', 'Satu ambang dipakai untuk semua posisi. Sesuai Pertemuan 12, nilai yang sama dengan T menjadi hitam.', 'Pertemuan 12.pdf'],
-    adaptif: ['T(x, y) = rata-rata jendela k×k − C\nhasil = 255 jika Y > T(x, y)', 'Program menjumlahkan piksel dalam jendela di sekitar setiap piksel. Di luar gambar, koordinat dibatasi ke piksel tepi terdekat. Jendela harus ganjil agar piksel pusat berada di tengah.', 'Pertemuan 12.pdf'],
-    histAbu: ['h(i) = jumlah piksel dengan Y = i', 'Puncak menunjukkan intensitas yang sering muncul. Nilai 0 berada di kiri dan 255 berada di kanan.', 'Pertemuan 12.pdf'],
-    histRgb: ['hᵣ(i), h𝓰(i), hᵦ(i) untuk i = 0–255', 'Masing-masing kanal memiliki 256 bin dan digambar pada panel sendiri. Bandingkan tinggi puncak antar kanal dengan membaca angka pada sumbu frekuensinya.', 'Pengembangan analisis histogram'],
-    histNormal: ['p(i) = h(i) / N\nΣ p(i) = 1', 'Frekuensi relatif dapat dibandingkan pada dua citra yang jumlah pikselnya berbeda. Sumbu vertikal menunjukkan persentase.', 'Pertemuan 12.pdf'],
-    matching: ['g(i) = arg minⱼ |CDFₐ(i) − CDFᵦ(j)|', 'Hitung CDF grayscale sumber dan referensi. Tiap intensitas sumber dipetakan ke intensitas referensi dengan CDF terdekat. Hasil dapat berbeda dari target karena intensitas diskret.', 'Perluasan konsep CDF dari Praktikum 13.pdf'],
-    stretching: ['g = 255 × (Y − min) / (max − min)', 'Nilai minimum dipetakan ke 0 dan maksimum ke 255. Jika min sama dengan max, intensitas dipertahankan.', 'Praktikum 13.pdf'],
-    translasi: ['x′ = x + Tx\ny′ = y + Ty', 'Tx positif menggeser ke kanan dan Ty positif ke bawah. Kanvas tetap berukuran sama. Area yang ditinggalkan transparan.', 'Pertemuan 7 · Transformasi Geometri'],
-    rotasi: ['x′ = cos θ · x − sin θ · y\ny′ = sin θ · x + cos θ · y', 'Rumus bekerja relatif terhadap pusat citra. Karena sumbu Y Canvas mengarah ke bawah, sudut positif terlihat berputar searah jarum jam.', 'Pertemuan 7 · Transformasi Geometri'],
-    scaling: ['x′ = Sx · x\ny′ = Sy · y', 'Perbesar atau perkecil relatif terhadap pusat dengan nearest neighbor. Ukuran kanvas tetap, sehingga bagian yang keluar terpotong.', 'Pertemuan 7 · Transformasi Geometri'],
-    flipping: ['Horizontal · x′ = lebar − 1 − x\nVertikal · y′ = tinggi − 1 − y', 'Horizontal menukar sisi kiri dan kanan. Vertikal menukar sisi atas dan bawah.', 'Pertemuan 7 · Refleksi'],
-    morfologi: ['SE = [1 1 1; 1 1 1; 1 1 1]\nOpening = dilasi(erosi(A))\nClosing = erosi(dilasi(A))', 'Citra biner memakai 0 untuk latar dan 1 untuk objek. Erosi mempertahankan piksel jika semua sembilan posisi berisi objek. Dilasi cukup membutuhkan satu posisi berisi objek.', 'Pertemuan 11.pdf'],
-    kompresi: ['RLE · pasangan panjang run dan nilai\nHuffman · kode bit prefix menurut frekuensi', 'Kedua metode memakai byte RGBA yang sama. RLE cocok saat byte identik berurutan. Huffman memberi kode pendek pada byte yang lebih sering muncul. Ukuran mencakup header.', 'Bonus · Pemampatan citra lossless'],
+    grayscale: ['Y = 0.299R + 0.587G + 0.114B\nRata-rata = (R + G + B) / 3', 'Luminance memberi bobot terbesar pada kanal hijau. Mode rata-rata memberi bobot yang sama pada ketiga kanal.'],
+    biner: ['hasil = 255 jika Y ≥ T, selain itu 0', 'Naikkan T untuk mengurangi area putih. Piksel yang sama dengan ambang termasuk putih.'],
+    hsv: ['V = maks(R′, G′, B′)\nS = (maks − min) / maks jika maks > 0\nH = sudut 0–360° menurut kanal maksimum', 'Pilih satu kanal untuk ditampilkan sebagai intensitas 0–255. Kanal H memetakan sudut warna, S memetakan kejenuhan, dan V memetakan nilai maksimum. Klik citra untuk membaca ketiganya.'],
+    ycbcr: ['Y = 0.299R + 0.587G + 0.114B\nCb = 128 + (B − Y) / 1.772\nCr = 128 + (R − Y) / 1.402', 'Y menyimpan kecerahan. Cb dan Cr menunjukkan perbedaan warna biru dan merah terhadap Y. Warna netral memiliki Cb dan Cr sekitar 128.'],
+    tambah: ['g = clamp(A + B)', 'Jumlahkan setiap kanal seposisi. Nilai di atas 255 dipotong, sehingga bagian yang sangat terang dapat kehilangan detail.'],
+    kurang: ['g = clamp(A − B)', 'Kurangi kanal A dengan kanal B di posisi yang sama. Perbedaan negatif menjadi 0.'],
+    kali: ['g = round(A × B / 255)', 'Normalisasi B ke 0–1 membuat perkalian bekerja sebagai masker intensitas. B = 255 mempertahankan A.'],
+    bagi: ['g = clamp(round(255 × A / B))\ng = 0 jika B = 0', 'Pembagian memakai B sebagai faktor dalam skala 0–1. Hasil di atas 255 dipotong. Pembagi nol menghasilkan piksel kanal 0.'],
+    and: ['g = A & B', 'Setiap bit bernilai 1 hanya jika kedua bit masukan bernilai 1. Pada citra biner, ini setara irisan objek.'],
+    or: ['g = A | B', 'Setiap bit bernilai 1 jika minimal satu bit masukan bernilai 1. Pada citra biner, ini setara gabungan objek.'],
+    not: ['g = (~A) & 255', 'Balik setiap bit kanal 8-bit. Untuk data 0–255, hasilnya sama dengan Image Negative.'],
+    xor: ['g = A ^ B', 'Setiap bit bernilai 1 saat kedua bit berbeda. Pada citra biner, area yang sama menghasilkan hitam.'],
+    brightness: ['g = clamp(A + offset)', 'Offset positif menggeser intensitas ke arah terang. Nilai di luar rentang 0–255 dipotong.'],
+    contrast: ['g = clamp((A − 128) × C + 128)', 'Faktor lebih besar dari 1 menjauhkan nilai dari 128. Faktor antara 0 dan 1 mendekatkan nilai ke 128.'],
+    negative: ['g = 255 − A', 'Intensitas rendah menjadi tinggi dan intensitas tinggi menjadi rendah pada masing-masing kanal RGB.'],
+    global: ['hasil = 255 jika Y > T, selain itu 0', 'Satu ambang dipakai untuk semua posisi. Piksel yang nilainya sama dengan T menjadi hitam.'],
+    adaptif: ['T(x, y) = rata-rata jendela k×k − C\nhasil = 255 jika Y > T(x, y)', 'Program menjumlahkan piksel dalam jendela di sekitar setiap piksel. Di luar gambar, koordinat dibatasi ke piksel tepi terdekat. Jendela harus ganjil agar piksel pusat berada di tengah.'],
+    histAbu: ['h(i) = jumlah piksel dengan Y = i', 'Puncak menunjukkan intensitas yang sering muncul. Nilai 0 berada di kiri dan 255 berada di kanan.'],
+    histRgb: ['hᵣ(i), h𝓰(i), hᵦ(i) untuk i = 0–255', 'Masing-masing kanal memiliki 256 bin dan digambar pada panel sendiri. Bandingkan tinggi puncak antar kanal dengan membaca angka pada sumbu frekuensinya.'],
+    histNormal: ['p(i) = h(i) / N\nΣ p(i) = 1', 'Frekuensi relatif dapat dibandingkan pada dua citra yang jumlah pikselnya berbeda. Sumbu vertikal menunjukkan persentase.'],
+    matching: ['g(i) = arg minⱼ |CDFₐ(i) − CDFᵦ(j)|', 'Hitung CDF grayscale sumber dan referensi. Tiap intensitas sumber dipetakan ke intensitas referensi dengan CDF terdekat. Hasil dapat berbeda dari target karena intensitas diskret.'],
+    stretching: ['g = 255 × (Y − min) / (max − min)', 'Nilai minimum dipetakan ke 0 dan maksimum ke 255. Jika min sama dengan max, intensitas dipertahankan.'],
+    translasi: ['x′ = x + Tx\ny′ = y + Ty', 'Tx positif menggeser ke kanan dan Ty positif ke bawah. Kanvas tetap berukuran sama. Area yang ditinggalkan transparan.'],
+    rotasi: ['x′ = cos θ · x − sin θ · y\ny′ = sin θ · x + cos θ · y', 'Rumus bekerja relatif terhadap pusat citra. Karena sumbu Y Canvas mengarah ke bawah, sudut positif terlihat berputar searah jarum jam.'],
+    scaling: ['x′ = Sx · x\ny′ = Sy · y', 'Perbesar atau perkecil relatif terhadap pusat dengan nearest neighbor. Ukuran kanvas tetap, sehingga bagian yang keluar terpotong.'],
+    flipping: ['Horizontal · x′ = lebar − 1 − x\nVertikal · y′ = tinggi − 1 − y', 'Horizontal menukar sisi kiri dan kanan. Vertikal menukar sisi atas dan bawah.'],
+    morfologi: ['SE = [1 1 1; 1 1 1; 1 1 1]\nOpening = dilasi(erosi(A))\nClosing = erosi(dilasi(A))', 'Citra biner memakai 0 untuk latar dan 1 untuk objek. Erosi mempertahankan piksel jika semua sembilan posisi berisi objek. Dilasi cukup membutuhkan satu posisi berisi objek.'],
+    kompresi: ['RLE · pasangan panjang run dan nilai\nHuffman · kode bit prefix menurut frekuensi', 'Kedua metode memakai byte RGBA yang sama. RLE cocok saat byte identik berurutan. Huffman memberi kode pendek pada byte yang lebih sering muncul. Ukuran mencakup header.'],
 };
 
 const metodeDuaCitra = new Set(['tambah', 'kurang', 'kali', 'bagi', 'and', 'or', 'xor', 'matching']);
@@ -134,12 +134,11 @@ function buatParameter(aturan) {
 
 function aturMetode() {
     const metode = pilihOperasi.value;
-    const [rumus, penjelasan, konteks] = teoriMetode[metode];
+    const [rumus, penjelasan] = teoriMetode[metode];
     el('parameter').replaceChildren(...(parameterMetode[metode] || []).map(buatParameter));
     el('nama-metode').textContent = pilihOperasi.selectedOptions[0].textContent;
     el('rumus').textContent = rumus;
     el('teori').textContent = penjelasan;
-    el('sumber-metode').textContent = konteks;
     el('citra-b').hidden = !metodeDuaCitra.has(metode);
     el('label-b').textContent = metode === 'matching' ? 'Citra referensi' : 'Citra B';
     el('catatan-b').textContent = metode === 'matching'
@@ -337,15 +336,16 @@ function langkahSumbu(puncak, pembagian, persen) {
     return persen ? langkah : Math.ceil(langkah);
 }
 
-function lukisHistogram(seri, mode) {
+function lukisHistogram(seri, mode, judulY) {
     const canvas = el('grafik');
     const lebar = canvas.clientWidth;
     if (!lebar) return;
     const pisahKanal = mode === 'rgb';
     const persen = mode === 'normal';
-    const tinggiPanel = pisahKanal ? 103 : 193;
+    const tinggiPlot = pisahKanal ? 103 : 193;
+    const tinggiPanel = tinggiPlot + 44;
     const panel = pisahKanal ? seri.map(kanal => [kanal]) : [seri];
-    const tinggi = tinggiPanel * panel.length + 44;
+    const tinggi = tinggiPanel * panel.length;
     const skala = window.devicePixelRatio || 1;
     canvas.style.height = tinggi + 'px';
     const lebarPiksel = Math.round(lebar * skala);
@@ -355,7 +355,7 @@ function lukisHistogram(seri, mode) {
     const ctx = canvas.getContext('2d');
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.setTransform(skala, 0, 0, skala, 0, 0);
-    const kiri = persen ? 57 : 72;
+    const kiri = persen ? 76 : 91;
     const kanan = lebar - 17;
     const lebarBin = (kanan - kiri) / 256;
     const satuan = persen ? 100 : 1;
@@ -364,7 +364,7 @@ function lukisHistogram(seri, mode) {
 
     panel.forEach((kanal, i) => {
         const atas = i * tinggiPanel + (pisahKanal ? 26 : 13);
-        const bawah = (i + 1) * tinggiPanel;
+        const bawah = i * tinggiPanel + tinggiPlot;
         const puncak = Math.max(...kanal.map(s => Math.max(...s.nilai))) * satuan;
         const langkah = langkahSumbu(puncak, pembagian, persen);
         const batas = langkah * pembagian;
@@ -403,24 +403,27 @@ function lukisHistogram(seri, mode) {
             });
         }
         ctx.globalAlpha = 1;
-    });
 
-    const dasar = tinggiPanel * panel.length;
-    ctx.font = '11px Consolas, monospace';
-    ctx.textAlign = 'center';
-    ctx.fillStyle = '#b4bfbc';
-    ctx.strokeStyle = '#687775';
-    ctx.textBaseline = 'middle';
-    for (const intensitas of [0, 64, 128, 192, 255]) {
-        const x = posisiX(intensitas);
-        ctx.beginPath();
-        ctx.moveTo(x, dasar);
-        ctx.lineTo(x, dasar + 4);
-        ctx.stroke();
-        ctx.fillText(intensitas, x, dasar + 14);
-    }
-    ctx.font = '12px "Segoe UI", sans-serif';
-    ctx.fillText('Intensitas piksel', (kiri + kanan) / 2, dasar + 33);
+        ctx.font = '11px Consolas, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#b4bfbc';
+        ctx.strokeStyle = '#687775';
+        for (const intensitas of [0, 64, 128, 192, 255]) {
+            const x = posisiX(intensitas);
+            ctx.beginPath();
+            ctx.moveTo(x, bawah);
+            ctx.lineTo(x, bawah + 4);
+            ctx.stroke();
+            ctx.fillText(intensitas, x, bawah + 14);
+        }
+        ctx.font = '12px "Segoe UI", sans-serif';
+        ctx.fillText('Intensitas piksel', (kiri + kanan) / 2, bawah + 33);
+        ctx.save();
+        ctx.translate(11, (atas + bawah) / 2);
+        ctx.rotate(-Math.PI / 2);
+        ctx.fillText(judulY, 0, 0);
+        ctx.restore();
+    });
 }
 
 function gambarHistogram(metode) {
@@ -432,7 +435,8 @@ function gambarHistogram(metode) {
     if (metode === 'matching' && metodeAktif === 'matching' && citraB) {
         seri.push(...buatSeri(citraB, mode, 'Referensi', '#b7a5ff'));
     }
-    lukisHistogram(seri, mode);
+    const judulY = mode === 'normal' ? 'Probabilitas (%)' : 'Jumlah piksel';
+    lukisHistogram(seri, mode, judulY);
     const legenda = (mode === 'rgb' ? [] : seri).map(({ nama, warna }) => {
         const label = document.createElement('span');
         const swatch = document.createElement('i');
@@ -445,13 +449,11 @@ function gambarHistogram(metode) {
     const frekuensi = seri[0].nilai;
     const minimum = frekuensi.findIndex(n => n > 0);
     const maksimum = frekuensi.findLastIndex(n => n > 0);
-    const satuan = mode === 'normal' ? 'Probabilitas (%)' : 'Frekuensi piksel';
     const ringkasan = mode === 'rgb'
         ? 'Setiap kanal memakai skala frekuensinya sendiri.'
         : 'Intensitas citra asli ' + minimum + '–' + maksimum + (mode === 'normal' ? ' · Jumlah probabilitas = 1' : '');
-    el('unit-histogram').textContent = satuan;
     el('ringkasan-histogram').textContent = ringkasan;
-    el('grafik').setAttribute('aria-label', satuan + '. ' + ringkasan);
+    el('grafik').setAttribute('aria-label', 'Sumbu X: intensitas piksel 0–255. Sumbu Y: ' + judulY + '. ' + ringkasan);
 }
 
 function tampilkanMorfologi(daftar) {
