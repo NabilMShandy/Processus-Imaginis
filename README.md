@@ -60,8 +60,6 @@ Selama pemrosesan morfologi, objek disimpan sebagai `1` dan latar sebagai `0`. N
 │   ├── foto-contoh.js
 │   ├── kompresi.js
 │   └── script.js
-├── Lab Citra - Demo UAS (Catatan Kaki).pptx
-├── Narasi Video.md
 └── README.md
 ```
 
